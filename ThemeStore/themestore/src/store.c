@@ -85,9 +85,11 @@ static const char *author_of(const Entry *e, char *out, size_t n)      /* github
 
 /* --- the catalog: the gallery README is a Markdown table, one theme per line ---------------- */
 
-static int parse_catalog(Entry *e, const char *text)
+/* e[0..have) are the entries read so far: a theme already there (same repository) is skipped, so
+   data/extra.md can repeat one the gallery lists later without showing it twice. Returns the new count. */
+static int parse_catalog(Entry *e, int have, const char *text)
 {
-    int n = 0;
+    int n = have;
     for (const char *line = text; *line && n < MAX_E; ) {
         const char *end = strchr(line, '\n');
         size_t len = end ? (size_t)(end - line) : strlen(line);
@@ -135,6 +137,9 @@ static int parse_catalog(Entry *e, const char *text)
         const char *slash = strrchr(t.url, '/');
         snprintf(t.repo, sizeof t.repo, "%s", slash ? slash + 1 : t.url);
         if (!safe_dir(t.repo) || !safe_url(t.url) || !safe_url(t.prev)) continue;
+        int dup = 0;
+        for (int i = 0; i < n; i++) if (!strcasecmp(e[i].repo, t.repo)) dup = 1;
+        if (dup) continue;
         e[n++] = t;
     }
     return n;
@@ -180,8 +185,13 @@ static void load_catalog(Store *s)
     int cur = s->nvis ? s->vis[s->sel] : 0;
     char keep[96] = "";
     if (s->n && cur < s->n) snprintf(keep, sizeof keep, "%s", s->e[cur].repo);
-    s->n = t ? parse_catalog(s->e, t) : 0;
+    s->n = t ? parse_catalog(s->e, 0, t) : 0;
     free(t);
+    /* our own list (data/extra.md, the same table): themes the gallery does not have yet, kept when the
+       gallery's list is updated online */
+    snprintf(p, sizeof p, "%s/data/extra.md", s->dir);
+    t = slurp(p, 100000);
+    if (t) { s->n = parse_catalog(s->e, s->n, t); free(t); }
     memset(s->pvfail, 0, sizeof s->pvfail);
     pv_free(s);
     DIR *dh = opendir(s->root);                         /* themes on the console that the gallery does not know */

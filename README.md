@@ -30,7 +30,7 @@ Checked on an RG52 Mini and an RG43 Pro: before the update the helper was the on
 ## Requirements and notes
 - dArkOS (EmulationStation-fcamod) with `curl`, `unzip`, `sudo` and `/opt/inttools/gamecontrollerdb.txt` (all in the image). Theme Store needs Wi-Fi to download.
 - The included binaries are aarch64 and need **glibc 2.38 or newer** (the current dArkOS). On an older system the launcher rebuilds from the included source if `gcc` and `libsdl2-dev` are installed.
-- **Theme Store** installs themes from their authors' GitHub repositories; the list comes from [Jetup13/Emulationstation-OGA-Theme-Gallery](https://github.com/Jetup13/Emulationstation-OGA-Theme-Gallery). Themes belong to their authors and keep their own licenses. Themes made for ES-DE do not work with this EmulationStation.
+- **Theme Store** installs themes from their authors' GitHub repositories; the list comes from [Jetup13/Emulationstation-OGA-Theme-Gallery](https://github.com/Jetup13/Emulationstation-OGA-Theme-Gallery), plus a few extra themes it does not have yet (such as Steam Deck by jovemlcxx). Themes belong to their authors and keep their own licenses. Themes made for ES-DE do not work with this EmulationStation.
 - **Display Tuner** uses the display controller's gamma and 3D colour tables. The first **Save** installs a small boot service that re-applies your setting (emulators reset the tables when they start) and turns off the older `gamma-lut.service` of the Gamma / Display adjustment scripts so they do not fight. Press Select then Start to go back to neutral. No game screenshot is bundled; put your own PNG/JPG in `displaytuner/images/`.
 
 ## Build from source

@@ -29,6 +29,8 @@ The list shows **IN USE**, **INSTALLED** and **NEXT** (chosen, applied on exit).
 
 ## Where things come from
 The theme list is the README table of [Jetup13/Emulationstation-OGA-Theme-Gallery](https://github.com/Jetup13/Emulationstation-OGA-Theme-Gallery) (previews and compatibility per resolution).
+Themes the gallery does not list yet come from our own `data/extra.md` (the same table, read after the gallery; a repository the gallery
+already lists is not shown twice). The first one is [Steam Deck](https://github.com/jovemlcxx/es-theme-steamdeck) by jovemlcxx. To add a theme, add one line there.
 A theme is downloaded from its author's GitHub repository (the zip of the default branch) and unpacked into `/roms/themes/<repository name>`. Themes belong to their authors and
 have their own licenses; this app does not change them. Themes made for ES-DE do **not** work with this EmulationStation and are not in the list.
 
@@ -38,7 +40,7 @@ have their own licenses; this app does not change them. Themes made for ES-DE do
   (`make themestore` in this folder).
 
 ## Files
-`themestore` (the app), `src/` (source), `Makefile`, `data/catalog.md` (bundled copy of the theme list), `cache/` and `log.txt` (created on first run).
+`themestore` (the app), `src/` (source), `Makefile`, `data/catalog.md` (bundled copy of the theme list), `data/extra.md` (extra themes), `cache/` and `log.txt` (created on first run).
 
 ## License
 MIT (see `LICENSE`). `stb_image.h` and `stb_truetype.h` are public domain (Sean Barrett). Fonts are not bundled (it uses the system DejaVu fonts).
